@@ -1,0 +1,40 @@
+# 多模态智能体核心依赖
+# LLM / VLM
+openai>=1.30.0
+dashscope>=1.17.0
+# langchain>=0.2.0
+# langgraph>=0.1.0
+
+# 语音
+openai-whisper>=20231117
+edge-tts>=6.1.9
+soundfile>=0.12.1
+pydub>=0.25.1
+
+# 图像
+Pillow>=10.0.0
+
+# 向量记忆
+chromadb>=0.5.0
+sentence-transformers>=2.6.0
+
+# 情感分析
+# transformers>=4.40.0
+# snownlp>=0.12.3
+
+# Web 框架
+gradio>=4.19.0
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+websockets>=12.0
+
+# 工具
+python-dotenv>=1.0.0
+loguru>=0.7.0
+numpy>=1.26.0
+
+# 可选：本地VLM（需要GPU）
+# torch>=2.1.0
+# transformers>=4.40.0
+# qwen-vl-utils
+# accelerate

@@ -1,0 +1,31 @@
+# Docker 排除
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# 数据（运行时生成）
+data/memory_db/
+data/audio/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Git
+.git/
+.gitignore
+
+# 测试相关
+tests/
+
+# 文档（构建不需要）
+docs/ARCHITECTURE.md
+README.md

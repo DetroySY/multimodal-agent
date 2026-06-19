@@ -1,0 +1,43 @@
+# 环境变量
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+
+# 虚拟环境
+venv/
+env/
+.venv/
+
+# 数据/缓存
+data/memory_db/
+data/audio/
+data/sample_images/*
+!data/sample_images/.gitkeep
+
+# 日志
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 模型权重
+*.bin
+*.pt
+*.safetensors
+models/

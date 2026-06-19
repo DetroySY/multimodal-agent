@@ -1,0 +1,46 @@
+# 多模态智能体 - Docker Compose
+# 启动: docker-compose up -d
+# 查看日志: docker-compose logs -f
+# 停止: docker-compose down
+
+version: "3.9"
+
+services:
+  api:
+    build: .
+    container_name: multimodal-agent-api
+    ports:
+      - "8000:8000"        # FastAPI
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data   # 持久化数据
+    environment:
+      - MEMORY_BACKEND=auto
+      - VLM_MODE=api
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  web:
+    build: .
+    container_name: multimodal-agent-web
+    ports:
+      - "7860:7860"        # Gradio
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    command: ["python", "main.py", "web", "--port", "7860"]
+    depends_on:
+      - api
+    restart: unless-stopped
+
+# 可选：Redis 用于多 Agent 协同状态
+#  redis:
+#    image: redis:7-alpine
+#    ports:
+#      - "6379:6379"
